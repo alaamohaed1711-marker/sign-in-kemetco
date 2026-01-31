@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kemet Co. - لعبة الفراعنة</title>
+    <!-- تضمين Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* خط "Cairo" عربي عصري ومناسب */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0d1117; /* خلفية داكنة جداً */
+            overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي */
+        }
+        .hero-bg {
+            /* تدرج لوني داكن يمثل سماء الليل فوق الأهرامات */
+            /* صورة خلفية فرعونية داكنة */
+            background-size: cover;
+            background-position: center;
+        }
+        .logo-text {
+            /* تأثير توهج خفيف للخط الذهبي */
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
+        }
+
+        /* تظليل لتأثير الصورة في المعرض */
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+        
+        /* 1. ستايل اللوجو الجديد (SVG) - تم إزالة حركة النبض Pulse */
+        .kemet-logo-svg {
+            width: 64px; 
+            height: 64px;
+            /* توهج اللون الذهبي */
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.9));
+            /* تم إزالة خاصية animation */
+        }
+
+        /* 2. حركة التحويم لزر الـ CTA - تم إزالة حركة الاهتزاز Shake */
+        .cta-button:hover {
+            transform: scale(1.1); /* تحويل بسيط بدلاً من الاهتزاز */
+        }
+        
+        /* تم إزالة @keyframes shake */
+
+        /* 3. حركة الظهور البطيء (Fade-in) - تم الإبقاء عليها */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 4. تحسين تأثير بطاقات الميزات - تم تقليل مدة التحويل في Tailwind */
+        .feature-card:hover {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6); /* توهج أكبر */
+            background-color: #1f2937; /* لون خلفية أغمق قليلاً للتحويم */
+        }
+
+    </style>
+</head>
+<body class="text-white min-h-screen flex flex-col">
+
+    
+
+    <!-- المحتوى الرئيسي -->
+    <div class="flex flex-col flex-grow">
+        <!-- شريط التنقل (الناف بار) -->
+        <header class="bg-gray-900/80 backdrop-blur-sm shadow-xl sticky top-0 z-50">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <!-- الشعار (اللوجو) -->
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    
+                    
+                    <svg class="kemet-logo-svg text-amber-400 transition duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor">
+                      
+                        <path d="M100 450 L 412 450 L 380 300 C 350 200, 162 200, 132 300 Z" fill="#382C10" opacity="0.7"/>
+                        
+                        <!-- الرأس الرئيسي (شكل حاد) -->
+                        <path d="M256 50 C 120 300, 392 300, 256 50 Z" fill="#FFD700"/> 
+                        <!-- توهج مركزي (لإحساس الخروج والحرارة) -->
+                        <circle cx="256" cy="180" r="60" fill="#FF4500" opacity="0.6" filter="url(#fireGlow)"/>
+                        <!-- العيون (الشرسة) -->
+                        <path d="M200 180 L 210 230 L 190 230 Z M312 180 L 302 230 L 322 230 Z" fill="#1e293b"/>
+                        <!-- القرون -->
+                        <path d="M256 50 L 220 0 L 200 50 Z M256 50 L 292 0 L 312 50 Z" fill="#FFD700"/>
+
+                        <!-- تعريف الفلتر للتوهج الداخلي -->
+                        <defs>
+                            <filter id="fireGlow">
+                                <feGaussianBlur stdDeviation="10" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                    </svg>
+
+                    <a href="#" class="text-3xl font-extrabold text-amber-400 logo-text">
+                        Kemet Co.
+                    </a>
+                </div>
+
+                <!-- روابط التنقل -->
+                <nav class="hidden md:flex space-x-8 space-x-reverse text-lg">
+                    <a href="#story" class="text-gray-300 hover:text-amber-400 transition duration-300 hover:scale-105">قصة اللعبة</a>
+                    <a href="#features" class="text-gray-300 hover:text-amber-400 transition duration-300 hover:scale-105">الميزات</a>
+                    <a href="#gallery" class="text-gray-300 hover:text-amber-400 transition duration-300 hover:scale-105">الصور</a>
+                    <a href="#" class="text-gray-300 hover:text-amber-400 transition duration-300 hover:scale-105">الدعم</a>
+                </nav>
+
+                <!-- زر الإجراء في الناف بار -->
+               
+                <a href="#" class="hidden md:block bg-amber-500 hover:bg-amber-600 text-gray-900 font-bold py-2 px-6 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                    ابدأ اللعب
+                </a>
+
+                <!-- قائمة الجوال (Hamburger Menu) -->
+                <button class="md:hidden text-3xl text-amber-400">
+                    &#9776;
+                </button>
+            </div>
+        </header>
+
+        <!-- القسم الرئيسي (البطل - Hero Section) -->
+        <main class="flex-grow hero-bg flex items-center justify-center p-6 sm:p-8">
+            <div class="text-center bg-gray-900/70 p-8 md:p-16 rounded-3xl shadow-2xl max-w-4xl border-4 border-amber-500/70 backdrop-blur-sm">
+                <h1 class="text-5xl sm:text-6xl md:text-8xl font-black mb-4 text-amber-300 leading-tight tracking-wider">
+                    Kemet Co.
+                </h1>
+                <p class="text-xl sm:text-2xl text-gray-200 mb-10">
+                    انغمس في حضارة مصر القديمة، ابنِ الأهرامات، واكتشف كنوز الملوك الأسطوريين.
+                </p>
+                <!-- زر الحث على الإجراء (CTA) -->
+                <!-- تم إزالة الرابط واستبداله بـ # -->
+                <a href="#" class="cta-button inline-block bg-amber-500 hover:bg-amber-600 text-gray-900 font-extrabold text-2xl py-4 px-12 rounded-full transform transition duration-300 shadow-2xl shadow-amber-500/70">
+                    العب الآن مجاناً
+                </a>
+                <p class="text-sm text-gray-400 mt-4">انضم إلى آلاف اللاعبين اليوم!</p>
+            </div>
+        </main>
+
+        <!-- قسم قصة اللعبة (Game Story) -->
+        <section id="story" class="bg-gray-800 py-16 fade-in">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-extrabold text-center mb-12 text-amber-400 border-b-2 border-amber-500/50 pb-2 inline-block mx-auto">قصة Kemet Co.: وريث العرش المفقود</h2>
+                <div class="max-w-4xl mx-auto text-center bg-gray-900 p-8 rounded-2xl shadow-2xl border border-amber-500/30">
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        تدور أحداث اللعبة حول الفترة المظلمة التي تلت سقوط الأسرة الرابعة. أنت **وريث العرش الشرعي** الذي اختفى في ظروف غامضة، وتعود الآن لتجد مصر في حالة فوضى تحت سيطرة كهنة فاسدين وقادة عسكريين طامعين.
+                        <br><br>
+                        عليك أن تبني قاعدتك السرية على ضفاف النيل، وتجمع الحلفاء المخلصين، وتستعيد قوى الآلهة المنسية. مهمتك ليست فقط استرداد تاجك، بل إنقاذ الحضارة بأكملها من النسيان. هل أنت مستعد لرفع تحدي الفراعنة؟
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الميزات الرئيسية (Features) -->
+        <section id="features" class="bg-gray-900 py-16 fade-in">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-extrabold text-center mb-14 text-amber-400 border-b-2 border-amber-500/50 pb-2 inline-block mx-auto">لماذا Kemet Co.؟</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- ميزة 1: البناء -->
+                    <!-- تم تغيير duration-500 إلى duration-300 -->
+                    <div class="feature-card bg-gray-800 p-8 rounded-2xl shadow-2xl text-center border-t-8 border-amber-500/80 transform hover:translate-y-[-5px] transition duration-300">
+                        <div class="text-5xl mb-4 text-amber-300">
+                            <span class="block">
+                                &#x1F3F0; <!-- رمز قلعة/بناء -->
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-white">بناء الإمبراطورية</h3>
+                        <p class="text-gray-400">تحكم بموارد النيل وقم ببناء مدنك ومعابدك العظيمة لتصبح إمبراطوراً خالداً.</p>
+                    </div>
+                    <!-- ميزة 2: الاستكشاف -->
+                    <!-- تم تغيير duration-500 إلى duration-300 -->
+                    <div class="feature-card bg-gray-800 p-8 rounded-2xl shadow-2xl text-center border-t-8 border-amber-500/80 transform hover:translate-y-[-5px] transition duration-300">
+                        <div class="text-5xl mb-4 text-amber-300">
+                            <span class="block">
+                                &#x1F474; <!-- رمز مغامر -->
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-white">استكشاف الأسرار</h3>
+                        <p class="text-gray-400">ابحث عن المومياوات والكنوز المخفية في المقابر والأهرامات المهجورة.</p>
+                    </div>
+                    <!-- ميزة 3: المعارك -->
+                    <!-- تم تغيير duration-500 إلى duration-300 -->
+                    <div class="feature-card bg-gray-800 p-8 rounded-2xl shadow-2xl text-center border-t-8 border-amber-500/80 transform hover:translate-y-[-5px] transition duration-300">
+                        <div class="text-5xl mb-4 text-amber-300">
+                            <span class="block">
+                                &#x2694; <!-- رمز سيفين متقاطعين -->
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-white">خوض المعارك</h3>
+                        <p class="text-gray-400">جهز جيوشك العسكرية وخض معارك استراتيجية للسيطرة على الأراضي والموارد.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم لقطات من اللعبة (Gallery) -->
+        <section id="gallery" class="bg-gray-800 py-16 fade-in">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-extrabold text-center mb-12 text-amber-400 border-b-2 border-amber-500/50 pb-2 inline-block mx-auto">معرض اللقطات: جودة الرسومات</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- صورة 1: بناء الأهرامات (Building) -->
+                    <!-- تم تغيير duration-500 إلى duration-300 -->
+                    <div class="gallery-item relative rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:shadow-amber-500/50">
+                        <img src="https://placehold.co/600x400/3E2723/FFEB3B?text=Building+Pyramid" alt="لقطة بناء الأهرامات" class="w-full h-auto object-cover transition duration-300 transform hover:scale-105">
+                        <div class="overlay absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 transition duration-300">
+                            <p class="text-white text-xl font-bold">بناء وتشييد</p>
+                        </div>
+                    </div>
+
+                    <!-- صورة 2: معركة حربية (Battle) -->
+                    <!-- تم تغيير duration-500 إلى duration-300 -->
+                    <div class="gallery-item relative rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:shadow-amber-500/50">
+                        <img src="https://placehold.co/600x400/600D15/FFFFFF?text=Desert+Battle+Scene" alt="لقطة معركة صحراوية" class="w-full h-auto object-cover transition duration-300 transform hover:scale-105">
+                        <div class="overlay absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 transition duration-300">
+                            <p class="text-white text-xl font-bold">معارك ملحمية</p>
+                        </div>
+                    </div>
+
+                    <!-- صورة 3: استكشاف المقابر (Exploration) -->
+                    <!-- تم تغيير duration-500 إلى duration-300 -->
+                    <div class="gallery-item relative rounded-lg overflow-hidden shadow-xl transform transition duration-300 hover:shadow-amber-500/50">
+                        <img src="https://placehold.co/600x400/003366/FFD700?text=Tomb+Exploration" alt="لقطة استكشاف مقبرة" class="w-full h-auto object-cover transition duration-300 transform hover:scale-105">
+                        <div class="overlay absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 transition duration-300">
+                            <p class="text-white text-xl font-bold">أسرار المقابر</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- التذييل (الفوتر) -->
+        <footer class="bg-gray-900 border-t border-amber-500/20 py-8 mt-auto">
+            <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 جميع الحقوق محفوظة للعبة "Kemet Co.".</p>
+                <div class="mt-2 space-x-4 space-x-reverse">
+                    <a href="#" class="hover:text-amber-400 transition duration-300">سياسة الخصوصية</a>
+                    <span class="text-gray-600">|</span>
+                    <a href="#" class="hover:text-amber-400 transition duration-300">شروط الاستخدام</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+        <script>
+        
+        // 1. منطق جافاسكريبت لمراقبة العناصر عند التمرير (Intersection Observer)
+        function setupIntersectionObserver() {
+            // مراقبة لجميع الأقسام التي تحتوي على الفئة fade-in
+            const sections = document.querySelectorAll('.fade-in');
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // أضف الفئة 'visible' لجعل العنصر يظهر
+                        entry.target.classList.add('visible');
+                        // أوقف المراقبة بعد ظهور العنصر
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                // تظهر العناصر عندما يكون 20% منها على الشاشة
+                threshold: 0.2 
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+        
+        // تشغيل التأثيرات عند تحميل الصفحة (تم إزالة استدعاء startRain)
+        window.onload = setupIntersectionObserver;
+
+    </script>
+</body>
+</html>
